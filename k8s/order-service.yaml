@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: order-service
+  namespace: scm-4211
+  labels:
+    app: order-service
+spec:
+  # Keep ClusterIP so SOAP and internal endpoints are never exposed publicly; use kubectl port-forward for local testing.
+  type: ClusterIP
+  selector:
+    app: order-service
+  ports:
+    - name: http
+      port: 5001
+      targetPort: 5001

@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-service
+  namespace: scm-4211
+  labels:
+    app: order-service
+    service: service-a
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: order-service
+  template:
+    metadata:
+      labels:
+        app: order-service
+        service: service-a
+    spec:
+      containers:
+        - name: order-service
+          image: scm-4211-order:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 5001
+          env:
+            - name: ASPNETCORE_URLS
+              value: "http://+:5001"
+            - name: Services__InventoryGrpcUrl
+              valueFrom:
+                configMapKeyRef:
+                  name: scm-4211-config
+                  key: Services__InventoryGrpcUrl
+            - name: Jwt__Issuer
+              valueFrom:
+                configMapKeyRef:
+                  name: scm-4211-config
+                  key: Jwt__Issuer
+            - name: Jwt__Audience
+              valueFrom:
+                configMapKeyRef:
+                  name: scm-4211-config
+                  key: Jwt__Audience
+            - name: Jwt__SigningKey
+              valueFrom:
+                secretKeyRef:
+                  name: scm-4211-jwt-secret
+                  key: JWT_SIGNING_KEY
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5001
+            initialDelaySeconds: 4
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5001
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "384Mi"

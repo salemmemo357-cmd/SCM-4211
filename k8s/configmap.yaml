@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: scm-4211-config
+  namespace: scm-4211
+data:
+  Services__InventoryGrpcUrl: "http://inventory-service.scm-4211.svc.cluster.local:5002"
+  Jwt__Issuer: "scm-4211-auth"
+  Jwt__Audience: "scm-4211-api"

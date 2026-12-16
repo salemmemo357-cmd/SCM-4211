@@ -1,0 +1,55 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261216190246
+Username: ZA1\user
+RunAs User: ZA1\user
+Configuration Name: 
+Machine: ZA1 (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\user\AppData\Local\Programs\Microsoft VS Code\b0a88f1ae0\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 28104
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+=== SCM-4211 Live API & Security Verification ===
+Target: http://localhost:5001 | Timestamp: 2026-12-16T19:02:46.4237015+02:00
+PASS [Health Anonymous] HTTP 200 -> {"status":"Healthy","service":"OrderService","namespace":"scm-4211"}
+PASS [Reset Inventory] HTTP 200 -> [{"resourceId":"4211-R1","name":"Retail Item 4211-R1","initialCapacity":4231,"availableCapacity":4231,"reservedCapacity":0,"minimumRetainedUnits":2},{"resourceId":"4211-R2","name":"Retail Item 4211-R2","initialCapacity":4236,"availableCapacity":4236,"reservedCapacity":0,"minimumRetainedUnits":0},{"resourceId":"4211-R3","name":"Retail Item 4211-R3","initialCapacity":4241,"availableCapacity":4241,"reservedCapacity":0,"minimumRetainedUnits":0}]
+PS>TerminatingError(Invoke-WebRequest): "The remote server returned an error: (401) Unauthorized."
+PASS [JWT Missing Token] HTTP 401 -> {"status":401,"code":"UNAUTHORIZED","title":"Authentication required","detail":"A valid signed JWT Bearer access token is required.","timestampUtc":"2026-12-16T17:02:46.4979452Z"}
+PS>TerminatingError(Invoke-WebRequest): "The remote server returned an error: (401) Unauthorized."
+PASS [JWT Expired Token] HTTP 401 -> {"status":401,"code":"UNAUTHORIZED","title":"Authentication required","detail":"The token lifetime is invalid; NotBefore: '12/16/2026 17:01:46', Expires: '12/16/2026 16:57:46'","timestampUtc":"2026-12-16T17:02:46.5014495Z"}
+PS>TerminatingError(Invoke-WebRequest): "The remote server returned an error: (401) Unauthorized."
+PASS [JWT Bad Signature] HTTP 401 -> {"status":401,"code":"UNAUTHORIZED","title":"Authentication required","detail":"The signature key was not found","timestampUtc":"2026-12-16T17:02:46.5047463Z"}
+PS>TerminatingError(Invoke-WebRequest): "The remote server returned an error: (401) Unauthorized."
+PASS [JWT Wrong Issuer] HTTP 401 -> {"status":401,"code":"UNAUTHORIZED","title":"Authentication required","detail":"The issuer 'wrong-issuer' is invalid","timestampUtc":"2026-12-16T17:02:46.5087794Z"}
+PS>TerminatingError(Invoke-WebRequest): "The remote server returned an error: (401) Unauthorized."
+PASS [JWT Wrong Audience] HTTP 401 -> {"status":401,"code":"UNAUTHORIZED","title":"Authentication required","detail":"The audience '(null)' is invalid","timestampUtc":"2026-12-16T17:02:46.5125635Z"}
+PS>TerminatingError(Invoke-WebRequest): "The remote server returned an error: (422) Unprocessable Entity."
+PASS [Business Rule Reject 4230 on R1] HTTP 422 -> {"status":422,"code":"BUSINESS_RULE_VIOLATION","title":"Business rule violation","detail":"Resource '4211-R1' must retain at least 2 units. Available: 4231, requested: 4230, max allowed: 4229.","timestampUtc":"2026-12-16T17:02:46.525529Z"}
+PASS [User POST Order] HTTP 201 -> {"id":"ORD-7A003649","customerName":"User Alice","resourceId":"4211-R2","quantity":10,"status":"Confirmed","remainingResourceCapacity":4226,"createdAtUtc":"2026-12-16T17:02:46.5333472Z","updatedAtUtc":null}
+PS>TerminatingError(Invoke-WebRequest): "The remote server returned an error: (403) Forbidden."
+PASS [Non-Admin PUT -> 403] HTTP 403 -> {"status":403,"code":"FORBIDDEN","title":"Insufficient permissions","detail":"Administrator role ('Admin') is required for this operation.","timestampUtc":"2026-12-16T17:02:46.5548405Z"}
+PS>TerminatingError(Invoke-WebRequest): "The remote server returned an error: (403) Forbidden."
+PASS [Non-Admin DELETE -> 403] HTTP 403 -> {"status":403,"code":"FORBIDDEN","title":"Insufficient permissions","detail":"Administrator role ('Admin') is required for this operation.","timestampUtc":"2026-12-16T17:02:46.5596161Z"}
+PASS [Admin PUT -> 200] HTTP 200 -> {"id":"ORD-7A003649","customerName":"User Alice","resourceId":"4211-R2","quantity":25,"status":"Updated","remainingResourceCapacity":4211,"createdAtUtc":"2026-12-16T17:02:46.5333472Z","updatedAtUtc":"2026-12-16T17:02:46.5657116Z"}
+PS>TerminatingError(Invoke-WebRequest): "The remote server returned an error: (409) Conflict."
+PASS [Insufficient Capacity -> 409] HTTP 409 -> {"status":409,"code":"CAPACITY_PRECONDITION_FAILED","title":"Capacity constraint failed","detail":"Insufficient capacity for '4211-R3'. Available: 4241, requested: 5000.","timestampUtc":"2026-12-16T17:02:46.5814626Z"}
+PASS [Admin DELETE -> 200] HTTP 200 -> {"id":"ORD-7A003649","status":"Cancelled","resourceId":"4211-R2","releasedQuantity":25,"remainingResourceCapacity":4236,"message":"Released 25 unit(s) back to 4211-R2."}
+
+--- Running Task 3 SOAP Console Client ---
+
+
+--- Running Task 4 WebSocket Console Client ---
+
+
+=== All Live Verification Checks Passed ===
+**********************
+Windows PowerShell transcript end
+End time: 20261216190248
+**********************

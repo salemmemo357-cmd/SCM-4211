@@ -1,0 +1,68 @@
+syntax = "proto3";
+
+option csharp_namespace = "Scm4211.Contracts.Inventory";
+
+package scm4211.inventory.v1;
+
+// gRPC contract for Service B (Inventory) capacity queries and reservation mutations.
+service InventoryGrpc {
+  rpc GetAvailability (GetAvailabilityRequest) returns (GetAvailabilityResponse);
+  rpc ListResources (ListResourcesRequest) returns (ListResourcesResponse);
+  rpc ReserveCapacity (ReserveCapacityRequest) returns (CapacityMutationResponse);
+  rpc AdjustCapacity (AdjustCapacityRequest) returns (CapacityMutationResponse);
+  rpc ReleaseCapacity (ReleaseCapacityRequest) returns (CapacityMutationResponse);
+  rpc ResetInventory (ResetInventoryRequest) returns (ResetInventoryResponse);
+}
+
+message GetAvailabilityRequest {
+  string resource_id = 1;
+}
+
+message GetAvailabilityResponse {
+  string resource_id = 1;
+  string name = 2;
+  int32 initial_capacity = 3;
+  int32 available_capacity = 4;
+  int32 reserved_capacity = 5;
+}
+
+message ListResourcesRequest {
+}
+
+message ListResourcesResponse {
+  repeated GetAvailabilityResponse resources = 1;
+}
+
+message ReserveCapacityRequest {
+  string transaction_id = 1;
+  string resource_id = 2;
+  int32 quantity = 3;
+}
+
+message AdjustCapacityRequest {
+  string transaction_id = 1;
+  string new_resource_id = 2;
+  int32 new_quantity = 3;
+}
+
+message ReleaseCapacityRequest {
+  string transaction_id = 1;
+}
+
+message CapacityMutationResponse {
+  bool success = 1;
+  string message = 2;
+  string transaction_id = 3;
+  string resource_id = 4;
+  int32 available_capacity = 5;
+  int32 reserved_capacity = 6;
+}
+
+message ResetInventoryRequest {
+}
+
+message ResetInventoryResponse {
+  bool success = 1;
+  string message = 2;
+  repeated GetAvailabilityResponse resources = 3;
+}

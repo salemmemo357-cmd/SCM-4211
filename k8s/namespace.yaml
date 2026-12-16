@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: scm-4211
+  labels:
+    app.kubernetes.io/part-of: scm-4211
+    assignment: "4211"

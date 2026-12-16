@@ -1,0 +1,42 @@
+{
+  "studentId": "2124210",
+  "assignmentNumber": 4211,
+  "namespace": "scm-4211",
+  "project": "Retail: Order / Inventory",
+  "services": {
+    "serviceA": {
+      "name": "OrderService",
+      "role": "Transactions (REST, SOAP, WebSocket)",
+      "imageName": "scm-4211-order",
+      "defaultUrl": "http://localhost:5001"
+    },
+    "serviceB": {
+      "name": "InventoryService",
+      "role": "Capacity (gRPC)",
+      "imageName": "scm-4211-inventory",
+      "defaultUrl": "http://localhost:5002"
+    }
+  },
+  "businessRule": {
+    "description": "Resource 1 must retain at least 2 units.",
+    "restrictedResourceId": "4211-R1",
+    "minimumRetainedUnits": 2
+  },
+  "initialResources": [
+    {
+      "resourceId": "4211-R1",
+      "name": "Retail Item 4211-R1",
+      "initialCapacity": 4231
+    },
+    {
+      "resourceId": "4211-R2",
+      "name": "Retail Item 4211-R2",
+      "initialCapacity": 4236
+    },
+    {
+      "resourceId": "4211-R3",
+      "name": "Retail Item 4211-R3",
+      "initialCapacity": 4241
+    }
+  ]
+}

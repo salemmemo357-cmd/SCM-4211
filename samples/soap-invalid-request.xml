@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:tns="http://scm4211.retail.order/soap/v1">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <tns:GetResourceAvailability>
+      <tns:resourceId>4211-INVALID</tns:resourceId>
+    </tns:GetResourceAvailability>
+  </soapenv:Body>
+</soapenv:Envelope>

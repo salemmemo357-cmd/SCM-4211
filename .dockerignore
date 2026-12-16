@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+.git/
+.vs/
+.dotnet_cli/
+TestResults/
+logs/
+*.user
+*.suo
+.env
+secrets/

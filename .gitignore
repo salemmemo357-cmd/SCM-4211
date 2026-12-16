@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+.dotnet_cli/
+TestResults/
+.env
+*.secret
+secrets/
+k8s/*secret*.local*
